@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Especial ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: radial-gradient(circle, #4a000e 0%, #1a0004 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Corações flutuando no fundo */
+        .coracao-bg {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.4);
+            font-size: 20px;
+            animation: flutuar 6s linear infinite;
+            bottom: -50px;
+            z-index: 1;
+        }
+
+        @keyframes flutuar {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+        }
+
+        /* Cartão Central */
+        .card {
+            background-color: #f1f3f9;
+            border-radius: 30px;
+            padding: 30px 24px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            z-index: 10;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .contador {
+            color: #e63946;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            color: #2b2d42;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        /* Opções do Quiz com A, B, C, D */
+        .opcoes-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .btn-opcao {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            color: #334155;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-opcao:hover:not(:disabled) {
+            border-color: #f43f5e;
+            background: #fff1f2;
+            transform: translateX(4px);
+        }
+
+        .btn-opcao .letra {
+            background: #e2e8f0;
+            color: #1e293b;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* Estilos de Acerto e Erro */
+        .btn-opcao.correta {
+            background-color: #22c55e !important;
+            border-color: #16a34a !important;
+            color: #ffffff !important;
+            transform: scale(1.02);
+        }
+
+        .btn-opcao.correta .letra {
+            background: #ffffff;
+            color: #16a34a;
+        }
+
+        .btn-opcao.errada {
+            background-color: #ef4444 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
+        .btn-opcao.errada .letra {
+            background: #ffffff;
+            color: #dc2626;
+        }
+
+        .msg-status {
+            font-size: 0.9rem;
+            font-weight: bold;
+            min-height: 22px;
+            transition: all 0.2s;
+        }
+
+        /* Tela de Desbloqueio */
+        .badge-desbloqueio {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.15); }
+        }
+
+        .texto-desbloqueio {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* Tela Final: Urso e Botões */
+        .card img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        p.aviso-fugir {
+            color: #e63946;
+            font-size: 0.8rem;
+            font-weight: 600;
+            min-height: 18px;
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 50px;
+            position: relative;
+        }
+
+        .btn-acao {
+            padding: 10px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        .btn-sim {
+            background-color: #22c55e;
+            color: white;
+        }
+
+        .btn-sim:hover {
+            transform: scale(1.08);
+            background-color: #16a34a;
+        }
+
+        .btn-nao {
+            background-color: #ef4444;
+            color: white;
+            z-index: 9999;
+            transition: all 0.15s ease;
+        }
+
+        .sucesso-texto {
+            color: #4a5568;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="cardContainer">
+        
+        <!-- FASE 1: O QUIZ -->
+        <div id="telaQuiz">
+            <div class="contador" id="contadorPergunta">Pergunta 1 de 4</div>
+            <h2 id="textoPergunta">Carregando pergunta...</h2>
+            <div class="opcoes-grid" id="containerOpcoes"></div>
+            <div class="msg-status" id="msgStatus"></div>
+        </div>
+
+        <!-- FASE 2: TRANSIÇÃO / FUNÇÃO DESBLOQUEADA -->
+        <div id="telaDesbloqueio" style="display: none;">
+            <div class="badge-desbloqueio">🎁🔓</div>
+            <h2 style="color: #e11d48;">NOVA FUNÇÃO DESBLOQUEADA!</h2>
+            <p class="texto-desbloqueio">
+                Você acertou todas as perguntas e provou que me conhece muito bem!<br><br>
+                Uma pergunta especial foi liberada...
+            </p>
+            <button class="btn-acao btn-sim" onclick="abrirPedidoFinal()" style="width: 100%;">
+                Ver Pergunta Secreta ✨
+            </button>
+        </div>
+
+        <!-- FASE 3: PEDIDO FINAL COM O BOTÃO QUE FOGE -->
+        <div id="telaPedido" style="display: none;">
+            <img id="imagemUrso" src="https://media.tenor.com/On7KVJD9L38AAAAj/tkthao219-bubududu.gif" alt="Ursinho">
+            <h2 id="tituloFinal">Você aceita namorar comigo?</h2>
+            <p class="aviso-fugir" id="msgAvisoFugir"></p>
+
+            <div class="btn-container" id="containerBotoesPedido">
+                <button class="btn-acao btn-sim" id="btnSim" onclick="aceitou()">SIM</button>
+                <button class="btn-acao btn-nao" id="btnNo" onmouseover="fugir()" ontouchstart="fugir(event)">NÃO</button>
+            </div>
+            
+            <div id="textoFinalContainer"></div>
+        </div>
+
+    </div>
+
+    <script>
+        const letras = ["A", "B", "C", "D"];
+
+        // Suas perguntas com as alternativas e as respostas certas configuradas
+        const perguntas = [
+            {
+                pergunta: "Qual é o meu animal favorito?",
+                opcoes: ["Cachorro", "Macaco", "Gato", "Panda"],
+                correta: 1 // B) Macaco
+            },
+            {
+                pergunta: "Para onde eu mais quero viajar?",
+                opcoes: ["Estados Unidos", "Ásia", "Europa", "Caribe"],
+                correta: 2 // C) Europa
+            },
+            {
+                pergunta: "Qual é a minha flor favorita?",
+                opcoes: ["Rosa Vermelha", "Orquídea", "Tulipa", "Girassol"],
+                correta: 3 // D) Girassol
+            },
+            {
+                pergunta: "Qual é o cantor que eu mais gosto?",
+                opcoes: ["Camilo", "Gusttavo Lima", "Bruno Mars", "The Weeknd"],
+                correta: 0 // A) Camilo
+            }
+        ];
+
+        let perguntaAtual = 0;
+        let bloqueioClique = false;
+
+        function carregarPergunta() {
+            bloqueioClique = false;
+            const msgStatus = document.getElementById('msgStatus');
+            msgStatus.innerText = "";
+            msgStatus.style.color = "";
+
+            const dados = perguntas[perguntaAtual];
+            
+            document.getElementById('contadorPergunta').innerText = `Pergunta ${perguntaAtual + 1} de ${perguntas.length}`;
+            document.getElementById('textoPergunta').innerText = dados.pergunta;
+
+            const container = document.getElementById('containerOpcoes');
+            container.innerHTML = "";
+
+            dados.opcoes.forEach((opcao, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-opcao';
+                btn.innerHTML = `<span class="letra">${letras[index]}</span> <span>${opcao}</span>`;
+                btn.onclick = () => verificarResposta(index, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function verificarResposta(indiceEscolhido, botaoClicado) {
+            if (bloqueioClique) return;
+
+            const msgStatus = document.getElementById('msgStatus');
+            const respostaCerta = perguntas[perguntaAtual].correta;
+
+            if (indiceEscolhido === respostaCerta) {
+                bloqueioClique = true;
+                botaoClicado.classList.add('correta');
+                msgStatus.style.color = "#16a34a";
+                msgStatus.innerText = " Resposta Certa!";
+
+                setTimeout(() => {
+                    perguntaAtual++;
+                    if (perguntaAtual < perguntas.length) {
+                        carregarPergunta();
+                    } else {
+                        document.getElementById('telaQuiz').style.display = 'none';
+                        document.getElementById('telaDesbloqueio').style.display = 'block';
+                    }
+                }, 1000);
+
+            } else {
+                botaoClicado.classList.add('errada');
+                msgStatus.style.color = "#dc2626";
+                msgStatus.innerText = "❌ Resposta errada! Tente novamente...";
+
+                setTimeout(() => {
+                    botaoClicado.classList.remove('errada');
+                }, 800);
+            }
+        }
+
+        function abrirPedidoFinal() {
+            document.getElementById('telaDesbloqueio').style.display = 'none';
+            document.getElementById('telaPedido').style.display = 'block';
+        }
+
+        function fugir(event) {
+            if (event) event.preventDefault();
+
+            const btnNo = document.getElementById('btnNo');
+            btnNo.style.position = 'fixed';
+
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const buttonWidth = btnNo.offsetWidth;
+            const buttonHeight = btnNo.offsetHeight;
+
+            const randomX = Math.floor(Math.random() * (windowWidth - buttonWidth - 30)) + 15;
+            const randomY = Math.floor(Math.random() * (windowHeight - buttonHeight - 30)) + 15;
+
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+
+            document.getElementById('msgAvisoFugir').innerText = "Acho que você clicou no botão errado... 😜";
+        }
+
+        function aceitou() {
+            document.getElementById('imagemUrso').src = "https://media.tenor.com/T_1vY5k_q5sAAAAj/peach-and-goma-peach-goma.gif";
+            document.getElementById('tituloFinal').innerHTML = "EBAAAAAAAAA! Você me fez a pessoa mais feliz do mundo! ❤️";
+            document.getElementById('msgAvisoFugir').style.display = "none";
+            document.getElementById('containerBotoesPedido').style.display = "none";
+
+            const textoFinal = document.createElement('p');
+            textoFinal.className = 'sucesso-texto';
+            textoFinal.innerText = "Prometo te fazer sorrir todos os dias e cuidar de você com todo o meu amor. Mal posso esperar para vivermos nossa história juntos!";
+            document.getElementById('textoFinalContainer').appendChild(textoFinal);
+        }
+
+        function criarCoracoes() {
+            setInterval(() => {
+                const coracao = document.createElement('div');
+                coracao.classList.add('coracao-bg');
+                coracao.innerText = ['❤️', '💖', '💕', '✨'][Math.floor(Math.random() * 4)];
+                coracao.style.left = Math.random() * 100 + 'vw';
+                coracao.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                document.body.appendChild(coracao);
+
+                setTimeout(() => coracao.remove(), 6000);
+            }, 300);
+        }
+
+        carregarPergunta();
+        criarCoracoes();
+    </script>
+</body>
+</html>
